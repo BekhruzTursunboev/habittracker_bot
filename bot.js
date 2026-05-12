@@ -8,7 +8,7 @@ const token = '8627020096:AAFb4L-MAl5dM46mg4qOvpWCJHBTc5YxrM0';
 const bot = new TelegramBot(token, { polling: true });
 
 // Replace this URL with your hosted Web App URL or ngrok URL for local testing
-const webAppUrl = process.env.WEB_APP_URL || 'https://google.com'; // Change this once deployed!
+const webAppUrl = process.env.WEB_APP_URL || 'habittracker-bot.vercel.app'; // Change this once deployed!
 
 bot.onText(/\/start/, (msg) => {
   const chatId = msg.chat.id;

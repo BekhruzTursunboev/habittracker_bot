@@ -31,8 +31,14 @@ function App() {
   const [newHabitTitle, setNewHabitTitle] = useState('')
 
   useEffect(() => {
-    WebApp.ready()
-    WebApp.expand()
+    try {
+      if (WebApp) {
+        WebApp.ready()
+        WebApp.expand()
+      }
+    } catch (e) {
+      console.error('Telegram WebApp error:', e)
+    }
   }, [])
 
   useEffect(() => {
@@ -53,7 +59,7 @@ function App() {
     }))
     
     // Provide haptic feedback if available
-    if (WebApp.HapticFeedback) {
+    if (WebApp?.HapticFeedback) {
       WebApp.HapticFeedback.impactOccurred('medium')
     }
   }
@@ -72,7 +78,7 @@ function App() {
     setNewHabitTitle('')
     setIsModalOpen(false)
     
-    if (WebApp.HapticFeedback) {
+    if (WebApp?.HapticFeedback) {
       WebApp.HapticFeedback.notificationOccurred('success')
     }
   }
@@ -87,7 +93,7 @@ function App() {
     day: 'numeric'
   })
 
-  const userName = WebApp.initDataUnsafe?.user?.first_name || 'Friend'
+  const userName = WebApp?.initDataUnsafe?.user?.first_name || 'Friend'
 
   return (
     <div className="container">
@@ -144,7 +150,7 @@ function App() {
         className="btn-primary"
         onClick={() => {
           setIsModalOpen(true)
-          if (WebApp.HapticFeedback) {
+          if (WebApp?.HapticFeedback) {
             WebApp.HapticFeedback.impactOccurred('light')
           }
         }}
